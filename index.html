@@ -32,8 +32,8 @@
       --radius: 16px; --radius-menu: 24px;
       --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      --text-xs: 12px/16px; --text-sm: 14px/24px; --text-base: 16px/24px;
-      --text-lg: 18px/32px; --text-xl: 20px/24px; --text-2xl: 28px/32px; --text-3xl: 36px/40px;
+      --text-xs: 17px/24px; --text-sm: 19px/32px; --text-base: 21px/32px;
+      --text-lg: 23px/32px; --text-xl: 25px/32px; --text-2xl: 33px/40px; --text-3xl: 41px/48px;
       color-scheme: dark;
       --bg: #111312; --surface: #171A18; --ink: #F2F5F3; --body: #C8D0CC;
       --muted: #8B9690; --accent: #7AA88F; --accent-hover: #93BEA6;
@@ -41,7 +41,7 @@
       --control: color-mix(in srgb, var(--muted) 72%, var(--bg));
       --menu-bg: rgba(23, 26, 24, .88); --menu-border: rgba(200, 208, 204, .14);
       --menu-shadow: 0 8px 32px rgba(0, 0, 0, .4);
-      --menu-width: 184px; --menu-gap: var(--s-4);
+      --menu-width: 232px; --menu-gap: var(--s-4);
       --spring-open: cubic-bezier(.2, .8, .2, 1); --spring-close: cubic-bezier(.2, .8, .2, 1);
       --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238B9690' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
     }
@@ -192,7 +192,7 @@
     #menu-v2 {
       --row: var(--s-5);
       position: fixed; z-index: 2; left: calc(var(--menu-gap) + env(safe-area-inset-left)); bottom: calc(var(--menu-gap) + env(safe-area-inset-bottom));
-      width: 88px; height: var(--s-6); overflow: hidden; contain: layout paint;
+      width: 104px; height: var(--s-6); overflow: hidden; contain: layout paint;
       border-radius: var(--radius-menu); background: var(--menu-bg); box-shadow: var(--menu-shadow);
       -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
       font: 400 var(--text-base) var(--sans); -webkit-tap-highlight-color: transparent;
@@ -259,10 +259,7 @@
       #menu-v2.away:not(.open, :has(:focus-visible)) { opacity: 0; transform: translateY(var(--s-2)); pointer-events: none; }
     }
     @media (max-width: 520px) {
-      .hero .links { column-gap: var(--s-1); justify-content: space-between; }
-    }
-    @media (max-width: 384px) {
-      .hero .links { display: grid; grid-template-columns: auto auto 1fr; column-gap: var(--s-3); }
+      .hero .links { column-gap: var(--s-3); justify-content: flex-start; }
     }
     @media (max-width: 400px) {
       .fields { grid-template-columns: minmax(0, 1fr); }
