@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ivy S.L. Streeter · Scientist</title>
+  <meta name="description" content="Ivy S.L. Streeter is a scientist at GSK. Research, publications and project notes on gene editing, CD8 T cell biology and data science.">
+  <meta name="theme-color" content="#111312">
+  <link rel="canonical" href="https://ivystreeter.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivystreeter.com/">
+  <meta property="og:url" content="https://ivystreeter.com/">
+  <meta property="og:title" content="Ivy S.L. Streeter · Scientist">
+  <meta property="og:description" content="Research, publications and project notes on gene editing, CD8 T cell biology and data science.">
+  <meta property="og:image" content="https://ivystreeter.com/images/ivy5.jpg">
+  <meta property="og:image:alt" content="Portrait of Ivy S.L. Streeter">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ivy S.L. Streeter · Scientist">
+  <meta name="twitter:description" content="Research, publications and project notes on gene editing, CD8 T cell biology and data science.">
+  <meta name="twitter:image" content="https://ivystreeter.com/images/ivy5.jpg">
+  <meta name="twitter:image:alt" content="Portrait of Ivy S.L. Streeter">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2C23'/%3E%3Cpath d='M8 24Q4 6 25 6Q26 26 8 24' fill='%237AA88F'/%3E%3Cpath d='M6 26L20 12' stroke='%231B2C23' stroke-width='2'/%3E%3C/svg%3E">
+  <script>
+    try {
+      if (localStorage.getItem('ivy-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch { /* Keep the dark default when storage is unavailable. */ }
+  </script>
+  <style>
+    :root {
+      --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 40px;
+      --s-6: 48px; --s-7: 56px; --s-8: 64px; --s-10: 80px; --s-12: 96px;
+      --radius: 16px; --radius-menu: 24px;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      --text-xs: 12px/16px; --text-sm: 14px/24px; --text-base: 16px/24px;
+      --text-lg: 18px/32px; --text-xl: 20px/24px; --text-2xl: 28px/32px; --text-3xl: 36px/40px;
+      color-scheme: dark;
+      --bg: #111312; --surface: #171A18; --ink: #F2F5F3; --body: #C8D0CC;
+      --muted: #8B9690; --accent: #7AA88F; --accent-hover: #93BEA6;
+      --wash: #1B2C23; --rule: #262E2A;
+      --control: color-mix(in srgb, var(--muted) 72%, var(--bg));
+      --menu-bg: rgba(23, 26, 24, .88); --menu-border: rgba(200, 208, 204, .14);
+      --menu-shadow: 0 8px 32px rgba(0, 0, 0, .4);
+      --menu-width: 184px; --menu-gap: var(--s-4);
+      --spring-open: cubic-bezier(.2, .8, .2, 1); --spring-close: cubic-bezier(.2, .8, .2, 1);
+      --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238B9690' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F7FAF8; --surface: #EEF2EF; --ink: #131715; --body: #262D29;
+      --muted: #55615A; --accent: #2E5E47; --accent-hover: #1F4432;
+      --wash: #DCE8E1; --rule: #C8D4CD;
+      --menu-bg: rgba(247, 250, 248, .88); --menu-border: rgba(19, 23, 21, .1);
+      --menu-shadow: 0 8px 32px rgba(19, 23, 21, .12);
+      --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2355615A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    }
+    @supports (transition-timing-function: linear(0, 1)) {
+      /* Damped springs: opening settles past the target by 2.5%, closing barely does. */
+      :root {
+        --spring-open: linear(0, .055, .181, .336, .492, .632, .75, .843, .912, .961, .993, 1.012, 1.022, 1.025, 1.025, 1.022, 1.018, 1.014, 1.01, 1.007, 1);
+        --spring-close: linear(0, .041, .136, .256, .381, .499, .605, .695, .77, .831, .878, .915, .942, .962, .977, .987, .993, .998, 1.001, 1.002, 1);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html { background: var(--bg); scroll-padding-bottom: var(--s-12); -webkit-text-size-adjust: 100%; }
+    body { font: 400 var(--text-base) var(--sans); color: var(--body); overflow-wrap: anywhere; }
+    ::selection { color: var(--ink); background: var(--wash); }
+    a, button { color: var(--accent); transition: color 160ms, background-color 160ms, text-decoration-color 160ms; }
+    a { text-underline-offset: .24em; text-decoration: underline 1px var(--rule); }
+    a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+    button, input, textarea, select { font: inherit; border: 0; min-height: var(--s-6); background: none; }
+    button, select { cursor: pointer; }
+    button:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    h1:focus, main:focus { outline: none; }
+    h1, h2, h3, strong { color: var(--ink); font-weight: 600; text-wrap: balance; }
+    h1 { font: 600 var(--text-3xl) var(--sans); letter-spacing: -.025em; word-spacing: .05em; }
+    h2 { font: 600 var(--text-xl) var(--sans); letter-spacing: -.02em; margin-bottom: var(--s-3); }
+    h3 { font: 500 var(--text-lg) var(--sans); letter-spacing: -.015em; }
+    small, .subtle { font: 400 var(--text-sm) var(--sans); color: var(--muted); }
+    small { display: block; }
+    .meta, .doi, .step { font: 400 var(--text-xs) var(--mono); color: var(--accent); }
+    svg { width: var(--s-2); height: var(--s-2); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .sr { position: absolute; clip-path: inset(50%); width: 0; height: 0; overflow: hidden; white-space: nowrap; }
+    .skip { position: fixed; top: var(--s-2); left: var(--s-2); padding-inline: var(--s-2); background: var(--surface); z-index: 3; transform: translateY(-200%); opacity: 0; }
+    .skip:focus { transform: none; opacity: 1; }
+    main { max-width: 896px; margin-inline: auto; padding: var(--s-12) var(--s-4) calc(128px + env(safe-area-inset-bottom)); }
+    main > section { animation: reveal 240ms ease-out; }
+    main > section > section, blockquote { margin-top: var(--s-8); }
+    .links, .filters, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s-3); }
+    .links a, .action, .doi, .skip { display: inline-flex; gap: var(--s-1); align-items: center; min-height: var(--s-6); }
+    .links, .action { font: 500 var(--text-sm) var(--sans); }
+    .links a, .action { min-width: var(--s-6); text-decoration: none; }
+    .links a:hover, .action:hover { text-decoration: underline 1px; }
+    .lead { font: 400 var(--text-lg) var(--sans); letter-spacing: -.01em; margin-top: var(--s-2); text-wrap: pretty; }
+
+    /* Home */
+    .hero { display: grid; grid-template-columns: 176px 1fr; gap: var(--s-5); }
+    .hero img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: var(--radius); background: var(--surface); }
+    .loaded { animation: portrait 400ms ease-out; }
+    /* Inline links wrap with the sentence. The tap area fills the link's own line, never the next one. */
+    .lead a, .prose p a { padding-block: calc((1lh - 1.2em) / 2); text-decoration-color: var(--control); }
+    .lead a:hover, .prose p a:hover { text-decoration-color: currentColor; }
+    .hero .links { margin-top: var(--s-1); }
+    .hero .links a { color: var(--muted); }
+    .hero .links a:hover { color: var(--accent-hover); }
+    .stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); list-style: none; }
+    .stages li { font: 500 var(--text-base) var(--sans); letter-spacing: -.015em; color: var(--ink); }
+    .step { display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-2); }
+    .step::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+    .stages li:last-child .step::after { display: none; }
+    .stages small { letter-spacing: 0; }
+    .selection, .row, .cap, .post, .paper { border-top: 1px solid var(--rule); }
+    .selection:last-child, .post:last-of-type { border-bottom: 1px solid var(--rule); }
+    .selection button {
+      display: grid; grid-template-columns: 32% 1fr auto; align-items: center; gap: var(--s-2);
+      padding-block: var(--s-2); min-height: var(--s-10); width: 100%; color: var(--ink); text-align: left;
+    }
+    .selection svg { color: var(--accent); }
+    .selection button:hover { color: var(--accent-hover); }
+    .selection path:last-child { transition: opacity 200ms; }
+    .selection [aria-expanded="true"] path:last-child { opacity: 0; }
+    .detail { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 280ms ease, opacity 220ms; }
+    .detail:not([inert]) { grid-template-rows: 1fr; opacity: 1; }
+    .detail > div { overflow: hidden; display: grid; grid-template-columns: 32% 1fr; column-gap: var(--s-2); }
+    .detail p { grid-column: 2; margin: 0 var(--s-4) var(--s-3) 0; text-wrap: pretty; }
+    blockquote { color: var(--muted); font: 400 var(--text-sm) var(--sans); }
+    blockquote em { display: block; margin-bottom: var(--s-1); color: var(--body); font: italic 400 var(--text-lg) var(--sans); }
+
+    /* Experience and capabilities */
+    .row, .paper { display: grid; grid-template-columns: 36% 1fr; gap: var(--s-3); padding-block: var(--s-3); }
+    .row p { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-2); }
+    .row p + p { margin-top: var(--s-1); }
+    .row p small { flex: none; }
+    .filters { gap: var(--s-1); margin: var(--s-4) 0; }
+    .filters button, .primary { padding-inline: var(--s-2); border-radius: var(--radius); font: 500 var(--text-sm) var(--sans); }
+    .filters button { color: var(--muted); border: 1px solid var(--rule); }
+    .filters button:hover { color: var(--ink); }
+    .filters [aria-pressed="true"] { background: var(--wash); color: var(--ink); border-color: var(--accent); }
+    .cap { display: grid; grid-template-columns: 28% 1fr auto; align-items: baseline; gap: var(--s-3); padding-block: var(--s-3); }
+    .cap strong { font-weight: 500; }
+
+    /* Writing and references */
+    .post { display: grid; gap: var(--s-2); padding: var(--s-4) 0; color: var(--body); text-decoration: none; }
+    .post:first-of-type, #publications > section:first-of-type { margin-top: var(--s-6); }
+    .post h2 { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); margin: 0; }
+    .post svg { color: var(--accent); transition: transform 160ms ease-out; }
+    .post:hover h2 { color: var(--accent-hover); }
+    .post:hover svg { transform: translateX(var(--s-1)); }
+    .post p { max-width: 64ch; text-wrap: pretty; color: var(--body); }
+    #projects footer { margin-top: var(--s-3); }
+    .reader { max-width: 656px; }
+    .reader h1 { margin: var(--s-4) 0 var(--s-2); }
+    .reader .meta { display: block; }
+    .prose { position: relative; margin-top: var(--s-5); }
+    .prose h2 { margin: var(--s-5) 0 var(--s-2); }
+    .prose p { text-wrap: pretty; }
+    .prose p + p { margin-top: var(--s-2); }
+    .prose .links { margin-top: var(--s-4); border-top: 1px solid var(--rule); padding-top: var(--s-2); }
+    .paper { grid-template-columns: 24% 1fr; padding-bottom: var(--s-1); }
+    .paper strong { display: block; }
+    .paper small { margin-top: var(--s-1); }
+    .paper .subtle { color: var(--accent); }
+    .paper b { white-space: nowrap; font-weight: 500; color: var(--body); }
+    .doi { max-width: 100%; }
+    .doi span { min-width: 0; }
+
+    /* Inquiry composer */
+    #contact .lead { max-width: 56ch; }
+    #contact .links { margin-top: var(--s-2); }
+    .composer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); align-items: start; margin-top: var(--s-3); }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+    label, .preview h3 { color: var(--ink); font: 500 var(--text-sm) var(--sans); }
+    label:first-child, label:last-child { grid-column: 1 / -1; }
+    input, textarea, select {
+      display: block; width: 100%; padding: var(--s-1) var(--s-2); margin-top: var(--s-1); background: var(--surface);
+      border: 1px solid var(--control); border-radius: var(--radius); color: var(--body); font: 400 var(--text-base) var(--sans);
+      -webkit-appearance: none; appearance: none;
+    }
+    select { padding-right: var(--s-6); background: var(--surface) var(--chevron) no-repeat right var(--s-2) center / var(--s-2); text-overflow: ellipsis; }
+    textarea { resize: vertical; min-height: 120px; }
+    .preview { border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s-3); }
+    #message { margin-block: var(--s-2) var(--s-3); white-space: pre-wrap; user-select: text; }
+    .actions { gap: var(--s-1) var(--s-2); }
+    .primary { color: var(--bg); background: var(--accent); min-width: 176px; }
+    .primary:hover { color: var(--bg); background: var(--accent-hover); }
+    .primary[aria-busy="true"] { cursor: progress; }
+    #copy-status:not(:empty) { margin-top: var(--s-2); }
+
+    /* Menu. One capsule grows from its lower-left corner. The routes stay still while the edge uncovers them. */
+    #menu-v2 {
+      --row: var(--s-5);
+      position: fixed; z-index: 2; left: calc(var(--menu-gap) + env(safe-area-inset-left)); bottom: calc(var(--menu-gap) + env(safe-area-inset-bottom));
+      width: 88px; height: var(--s-6); overflow: hidden; contain: layout paint;
+      border-radius: var(--radius-menu); background: var(--menu-bg); box-shadow: var(--menu-shadow);
+      -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+      font: 400 var(--text-base) var(--sans); -webkit-tap-highlight-color: transparent;
+      transition: width 400ms var(--spring-close), height 400ms var(--spring-close), transform 240ms ease, opacity 240ms ease;
+    }
+    #menu-v2::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--menu-border); border-radius: inherit; pointer-events: none; }
+    #menu-v2.open {
+      width: var(--menu-width); height: calc(var(--routes-height, 392px) + var(--s-6)); max-height: calc(100dvh - 2 * var(--menu-gap) - env(safe-area-inset-bottom));
+      transition: width 480ms var(--spring-open), height 480ms var(--spring-open), transform 240ms ease, opacity 240ms ease;
+    }
+    #menu-v2 :focus-visible { outline-offset: -4px; border-radius: var(--radius); }
+    #routes {
+      position: absolute; left: 0; bottom: var(--s-6); width: var(--menu-width); padding-top: var(--s-1);
+      max-height: calc(100dvh - 2 * var(--menu-gap) - var(--s-6) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+    }
+    #routes a, #routes button, #trigger {
+      display: flex; align-items: center; justify-content: space-between; width: 100%; height: var(--row); min-height: 0;
+      padding-inline: var(--s-3); color: var(--muted); text-decoration: none; text-align: left; white-space: nowrap;
+    }
+    #routes hr { height: var(--s-2); border: 0; margin-inline: var(--s-3); display: grid; align-items: center; }
+    #routes hr::after { content: ""; border-top: 1px solid var(--menu-border); }
+    /* --i counts up from the trigger: the nearest route appears first and leaves last. */
+    #routes > * { opacity: 0; transition: opacity 120ms calc((11 - var(--i)) * 8ms), color 160ms; }
+    .open #routes > * { opacity: 1; transition: opacity 200ms calc(var(--i) * 24ms), color 160ms; }
+    #routes a[aria-current], #routes :is(a, button):is(:hover, :focus-visible) { color: var(--ink); }
+    #trigger { position: absolute; left: 0; bottom: 0; height: var(--s-6); color: var(--ink); }
+    .open #trigger { color: var(--muted); }
+    #trigger:is(:hover, :focus-visible) { color: var(--ink); }
+    @media (pointer: coarse) {
+      #menu-v2 { --row: var(--s-6); }
+      #routes hr { height: var(--s-1); }
+    }
+    @keyframes reveal { from { opacity: .4; transform: translateY(var(--s-1)); } }
+    @keyframes portrait { from { opacity: .16; } }
+    @media (max-width: 880px) {
+      .stages { grid-template-columns: 1fr 1fr 1.2fr 1fr 1.2fr; }
+      .stages li { font: 500 var(--text-sm) var(--sans); }
+      .hero { grid-template-columns: 144px 1fr; gap: var(--s-4); }
+    }
+    @media (max-width: 720px) {
+      main { padding: var(--s-6) var(--s-3) calc(120px + env(safe-area-inset-bottom)); }
+      main > section > section, blockquote { margin-top: var(--s-6); }
+      h1 { font: 600 var(--text-2xl) var(--sans); }
+      h2 { margin-bottom: var(--s-2); }
+      .hero { display: block; }
+      .hero img { display: block; width: 104px; margin-bottom: var(--s-3); }
+      .lead { font: 400 var(--text-base) var(--sans); }
+      .links { column-gap: var(--s-2); }
+      .stages { grid-template-columns: 1fr; gap: 0; }
+      .stages li { display: grid; grid-template-columns: var(--s-4) 1fr; gap: 0 var(--s-1); padding-block: var(--s-2); border-top: 1px solid var(--rule); font: 500 var(--text-base) var(--sans); }
+      .step { margin: 0; grid-row: span 2; align-self: center; }
+      .step::after { display: none; }
+      .selection button { grid-template-columns: 1fr auto; gap: 0 var(--s-2); }
+      .selection svg { grid-column: 2; grid-row: 1 / 3; }
+      .detail > div { display: block; }
+      .detail p { margin: 0 0 var(--s-3); }
+      .row, .paper, .composer { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+      .row p { flex-wrap: wrap; gap: 0 var(--s-2); }
+      .cap { grid-template-columns: 1fr auto; gap: var(--s-1); }
+      .cap p { grid-column: 1 / -1; grid-row: 2; }
+      .filters button { min-width: var(--s-6); }
+      .preview { padding: var(--s-2); }
+      #menu-v2 { --menu-gap: var(--s-3); }
+      #menu-v2.away:not(.open, :has(:focus-visible)) { opacity: 0; transform: translateY(var(--s-2)); pointer-events: none; }
+    }
+    @media (max-width: 520px) {
+      .hero .links { column-gap: var(--s-1); justify-content: space-between; }
+    }
+    @media (max-width: 384px) {
+      .hero .links { display: grid; grid-template-columns: auto auto 1fr; column-gap: var(--s-3); }
+    }
+    @media (max-width: 400px) {
+      .fields { grid-template-columns: minmax(0, 1fr); }
+      .actions { flex-direction: column; align-items: stretch; }
+      .actions a { justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <svg class="sr" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M2 8h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1m0 12v1M1 8h1m12 0h1M3 3l.8.8m8.4 8.4.8.8M3 13l.8-.8m8.4-8.4L13 3"/></symbol>
+    <symbol id="moon" viewBox="0 0 16 16"><path d="M14 10A6.5 6.5 0 0 1 6 2a6.3 6.3 0 1 0 8 8Z"/></symbol>
+  </svg>
+  <nav id="menu-v2" aria-label="Primary">
+    <div id="routes" inert>
+      <a href="#home" aria-current="page">Home</a>
+      <hr>
+      <a href="#work">Work</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <hr>
+      <a href="https://ivystreeter.github.io/" target="_blank" rel="noopener noreferrer">Digital Garden <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <a href="#contact">Contact</a>
+      <hr>
+      <button id="theme" type="button"><span>Light mode</span><svg aria-hidden="true"><use href="#sun"/></svg></button>
+      <hr>
+    </div>
+    <button id="trigger" type="button" aria-expanded="false" aria-controls="routes">Menu</button>
+  </nav>
+  <main id="content" tabindex="-1">
+    <section id="home">
+      <div class="hero">
+        <img src="images/ivy5.jpg" width="176" height="176" alt="Portrait of Ivy S.L. Streeter" fetchpriority="high">
+        <div>
+          <h1>Ivy S.L. Streeter</h1>
+          <p class="lead">I’m a scientist at <a href="#work">GSK</a>. My <a href="#publications">research</a> has focused on <a href="#capabilities">gene editing</a> and CD8 T cell biology. I’m pursuing a master’s in Data Science and AI at Harvard Extension School.</p>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/ivystreeter/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/IvyStreeter" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://scholar.google.com/citations?authuser=1&amp;user=3g7bAa4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a href="https://bsky.app/profile/ivystreeter.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a href="https://x.com/Ivy_Streeter" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
+        </div>
+      </div>
+      <section>
+        <h2>Bench to computation</h2>
+        <ol class="stages">
+          <li><span class="step">01</span>Design<small>gRNA screening</small></li>
+          <li><span class="step">02</span>Edit &amp; Model<small>CRISPR/Cas9</small></li>
+          <li><span class="step">03</span>Assay &amp; Automate<small>Hamilton platforms</small></li>
+          <li><span class="step">04</span>Sequence<small>Illumina NGS</small></li>
+          <li><span class="step">05</span>Analyze &amp; Interpret<small>Python &amp; R</small></li>
+        </ol>
+      </section>
+      <section>
+        <h2>Selected work</h2>
+        <div class="selection">
+          <h3><button type="button" aria-expanded="false" aria-controls="intellia">
+            <small>Intellia Therapeutics</small>Measuring off-target gene editing
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12"/><path d="M8 2v12"/></svg>
+          </button></h3>
+          <div class="detail" id="intellia" inert><div><p>I designed CRISPR/Cas9 assays to measure editing outside the intended target and built analysis pipelines to compare guide RNAs.</p></div></div>
+        </div>
+        <div class="selection">
+          <h3><button type="button" aria-expanded="false" aria-controls="harvard">
+            <small>Harvard University</small>Screening for regulators of CD8 T cell fate
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12"/><path d="M8 2v12"/></svg>
+          </button></h3>
+          <div class="detail" id="harvard" inert><div><p>I used pooled CRISPR screens to study how genes influence CD8 T cell activation, exhaustion and memory in cancer and infection models.</p></div></div>
+        </div>
+        <div class="selection">
+          <h3><button type="button" aria-expanded="false" aria-controls="yale">
+            <small>Yale University School of Medicine</small>Profiling ovarian cancer models
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12"/><path d="M8 2v12"/></svg>
+          </button></h3>
+          <div class="detail" id="yale" inert><div><p>I profiled gene expression to study the effects of exercise in ovarian cancer models.</p></div></div>
+        </div>
+      </section>
+      <blockquote><em>“You have to water the flowers you want to grow.”</em> — Stephen R. Covey</blockquote>
+    </section>
+    <section id="work" hidden>
+      <h1>Work</h1>
+      <section>
+        <h2>Experience</h2>
+        <div class="row"><strong>GSK</strong><p>Scientist <small>2025–Present</small></p></div>
+        <div class="row">
+          <div><strong>Intellia Therapeutics</strong><small>Genomics Innovation</small></div>
+          <div><p>Associate Scientist <small>2025</small></p><p>Senior Research Associate <small>2023–2025</small></p></div>
+        </div>
+        <div class="row">
+          <div><strong>Harvard University</strong><small>Department of Immunology</small></div>
+          <div><p>Research Assistant III <small>2021–2023</small></p><p>Research Assistant II <small>2020–2021</small></p></div>
+        </div>
+        <div class="row">
+          <div><strong>Yale University School of Medicine</strong><small>Department of OBGYN</small></div>
+          <p>Research internships <small>2018–2020</small></p>
+        </div>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <div class="row"><strong>Master’s in Data Science and AI</strong><p>Harvard Extension School <small>Anticipated 2027</small></p></div>
+        <div class="row"><strong>Data Science Certificate</strong><p>Harvard Extension School</p></div>
+        <div class="row"><strong>Master’s in Cellular and Molecular Biology</strong><p>University of New Haven <small>2020</small></p></div>
+        <div class="row"><strong>Bachelor’s in Biology</strong><p>University of New Haven <small>2018</small></p></div>
+      </section>
+      <section>
+        <h2>Curriculum vitae</h2>
+        <p>My full CV is available on request.</p>
+        <div class="links"><a id="cv" href="#contact">Request a CV <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.linkedin.com/in/ivystreeter/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a></div>
+      </section>
+    </section>
+    <section id="capabilities" hidden>
+      <h1>Capabilities</h1>
+      <div class="filters" role="group" aria-label="Filter capabilities by domain">
+        <button type="button" data-domain="all" aria-pressed="true">All</button>
+        <button type="button" data-domain="assay" aria-pressed="false">Assay &amp; NGS</button>
+        <button type="button" data-domain="cellular" aria-pressed="false">Immunology &amp; Cellular</button>
+        <button type="button" data-domain="computational" aria-pressed="false">Computational</button>
+      </div>
+      <p class="sr" id="filter-status" role="status" aria-live="polite"></p>
+      <div id="skills">
+        <div class="cap" data-domain="assay"><strong>Off-target assays</strong><p>CRISPR/Cas9 editing assays with LNP or AAV delivery.</p><small>Intellia</small></div>
+        <div class="cap" data-domain="assay"><strong>Sequencing</strong><p>High-throughput Illumina sequencing to measure gene editing.</p><small>Intellia</small></div>
+        <div class="cap" data-domain="assay"><strong>Quantification</strong><p>Gene and protein expression measurements with qPCR and western blotting.</p><small>Yale</small></div>
+        <div class="cap" data-domain="cellular"><strong>In vivo screening</strong><p>Pooled CRISPR screens in cancer and infection models.</p><small>Harvard</small></div>
+        <div class="cap" data-domain="cellular"><strong>Nucleofection</strong><p>Gene delivery in primary naïve CD8 T cells.</p><small>Harvard</small></div>
+        <div class="cap" data-domain="cellular"><strong>Flow cytometry</strong><p>Immune cell profiling with surface and intracellular markers.</p><small>Harvard</small></div>
+        <div class="cap" data-domain="cellular"><strong>Drug response</strong><p>Small-molecule assays in cancer models.</p><small>Yale</small></div>
+        <div class="cap" data-domain="cellular"><strong>LNP formulation</strong><p>Lipid nanoparticles for plasmid delivery.</p><small>Yale</small></div>
+        <div class="cap" data-domain="computational"><strong>Python automation</strong><p>Sequencing quality control, normalization and visualization.</p><small>Intellia</small></div>
+        <div class="cap" data-domain="computational"><strong>Guide RNA analysis</strong><p>Analysis pipelines to compare off-target editing across guides.</p><small>Intellia</small></div>
+        <div class="cap" data-domain="computational"><strong>RNA-seq analysis</strong><p>Differential expression and gene set enrichment in R with DESeq2 and GSEA.</p><small>Harvard</small></div>
+      </div>
+    </section>
+    <section id="projects" hidden>
+      <h1>Projects</h1>
+      <a class="post" href="#project-off-target-qc">
+        <span class="meta">Genomics &amp; Automation · Python, Illumina NGS, LNP/AAV</span>
+        <h2>CRISPR/Cas9 off-target assay design and sequencing QC <svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+        <p>How I connected assay development at Intellia with Python tools for comparing editing across guide RNAs.</p>
+      </a>
+      <a class="post" href="#project-cd8-crispr-screens">
+        <span class="meta">Immunology &amp; Functional Genomics · CRISPR, R, DESeq2, GSEA</span>
+        <h2>In vivo pooled CRISPR screening for CD8 T cell regulators <svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+        <p>What pooled screens and gene expression profiles can tell us about the different paths CD8 T cells take during an immune response.</p>
+      </a>
+      <footer><a class="action" href="https://ivystreeter.github.io/" target="_blank" rel="noopener noreferrer">Ongoing notes in my Digital Garden <svg aria-hidden="true"><use href="#external"/></svg></a></footer>
+    </section>
+    <section class="reader" id="project-off-target-qc" hidden>
+      <a class="action" href="#projects"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M14 8H2m5-5L2 8l5 5"/></svg>All projects</a>
+      <h1>CRISPR/Cas9 off‑target assay design and sequencing QC</h1>
+      <span class="meta">Genomics &amp; Automation · Python, Illumina NGS, LNP/AAV</span>
+      <article class="prose">
+        <p class="lead">A guide RNA directs Cas9 to a particular sequence. Editing can also occur elsewhere. At Intellia Therapeutics, I studied how this off-target editing varies from one guide to another.</p>
+        <h2>Measuring editing beyond the target</h2>
+        <p>In Genomics Innovation, I designed and optimized assays to measure off-target editing. My work included CRISPR/Cas9 delivery with lipid nanoparticles (LNPs) and adeno-associated virus (AAV). Illumina sequencing provided a way to read out editing across many samples.</p>
+        <h2>Comparing guides in Python</h2>
+        <p>Two samples can yield different numbers of sequencing reads. How do you compare editing across guides when the amount of data varies from sample to sample?</p>
+        <p>I automated sequencing quality control, normalization and visualization in Python. Quality control helped me assess the data behind each comparison. Normalization put the measurements on a common scale, and plots let me review patterns across guide RNAs.</p>
+        <div class="links">
+          <a href="https://github.com/IvyStreeter" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://ivystreeter.github.io/sequencing" target="_blank" rel="noopener noreferrer">Digital Garden · Sequencing <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
+    </section>
+    <section class="reader" id="project-cd8-crispr-screens" hidden>
+      <a class="action" href="#projects"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M14 8H2m5-5L2 8l5 5"/></svg>All projects</a>
+      <h1>In vivo pooled CRISPR screening for CD8 T cell regulators</h1>
+      <span class="meta">Immunology &amp; Functional Genomics · CRISPR, R, DESeq2, GSEA</span>
+      <article class="prose">
+        <p class="lead">Some CD8 T cells respond quickly to a threat. Others persist as memory cells. At Harvard, I studied how genes influence activation, exhaustion and memory in cancer and infection models.</p>
+        <h2>Studying cell fate</h2>
+        <p>I used pooled in vivo CRISPR screens to study many genes in the same experiment. Our paper in the <a href="https://doi.org/10.1084/jem.20230699" target="_blank" rel="noopener noreferrer">Journal of Experimental Medicine</a> describes the framework for these screens. A related study in <a href="https://doi.org/10.1038/s41590-023-01689-6" target="_blank" rel="noopener noreferrer">Nature Immunology</a> introduced X-CHIME, a way to study gene function in particular immune cell lineages and at different times.</p>
+        <h2>Reading gene expression</h2>
+        <p>RNA sequencing offered a second view of cell state. I used DESeq2 in R to compare gene expression and gene set enrichment analysis (GSEA) to examine whether groups of related genes changed together.</p>
+        <h2>Two findings from the published work</h2>
+        <p>We found that <a href="https://doi.org/10.4049/jimmunol.2400213" target="_blank" rel="noopener noreferrer">CHD7 promotes the development</a> of short-lived effector cells. Our <a href="https://doi.org/10.1038/s41590-025-02231-6" target="_blank" rel="noopener noreferrer">2025 Nature Immunology study</a> showed that the STUB1–CHIC2 complex restrains the CD8 T cell response to tumors.</p>
+        <div class="links">
+          <a href="https://ivystreeter.github.io/immunology" target="_blank" rel="noopener noreferrer">Digital Garden · Immunology <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://ivystreeter.github.io/journal-club/" target="_blank" rel="noopener noreferrer">Journal Club <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
+    </section>
+    <section id="publications" hidden>
+      <h1>Publications</h1>
+      <section>
+        <h2>Peer-reviewed papers</h2>
+        <article class="paper">
+          <span class="subtle">Nat Immunol · 2025</span>
+          <div><strong>A STUB1–CHIC2 complex inhibits CD8+ T cells to restrain tumor immunity.</strong>
+            <small>LaFleur M.W., …, <b>Streeter I.S.L.</b>, et al.</small>
+            <a class="doi" href="https://doi.org/10.1038/s41590-025-02231-6" target="_blank" rel="noopener noreferrer"><span>doi.org/10.1038/s41590-025-02231-6</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+        <article class="paper">
+          <span class="subtle">J Immunol · 2024</span>
+          <div><strong>In Vivo CRISPR Screening Reveals CHD7 as a Positive Regulator of Short-lived Effector Cells.</strong>
+            <small>LaFleur M.W., D’Andrea J.M., Patterson D.G., <b>Streeter I.S.L.</b>, et al.</small>
+            <a class="doi" href="https://doi.org/10.4049/jimmunol.2400213" target="_blank" rel="noopener noreferrer"><span>doi.org/10.4049/jimmunol.2400213</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+        <article class="paper">
+          <span class="subtle">J Exp Med · 2024</span>
+          <div><strong>Framework for in vivo T cell screens.</strong>
+            <small>Milling L.E., Markson S.C., Tjokrosurjo Q., Derosia N.M., <b>Streeter I.S.L.</b>, et al.</small>
+            <a class="doi" href="https://doi.org/10.1084/jem.20230699" target="_blank" rel="noopener noreferrer"><span>doi.org/10.1084/jem.20230699</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+        <article class="paper">
+          <span class="subtle">Nat Immunol · 2024</span>
+          <div><strong>X-CHIME enables combinatorial, inducible, lineage-specific and sequential knockout of genes in the immune system.</strong>
+            <small>LaFleur M.W., Lemmen A.M., <b>Streeter I.S.L.</b>, et al.</small>
+            <a class="doi" href="https://doi.org/10.1038/s41590-023-01689-6" target="_blank" rel="noopener noreferrer"><span>doi.org/10.1038/s41590-023-01689-6</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+      </section>
+      <section>
+        <h2>Pending patent application</h2>
+        <article class="paper">
+          <span class="subtle">Pending</span>
+          <div><strong>Methods and compositions for treating cancers by modulating the expression and/or activity of STUB1.</strong>
+            <small>LaFleur M.W., …, <b>Streeter I.S.L.</b>, et al.</small>
+            <a class="doi" href="https://patentcenter.uspto.gov/applications/PCT%2FUS23%2F73178" target="_blank" rel="noopener noreferrer">PCT/US23/73178 <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+      </section>
+    </section>
+    <section id="contact" hidden>
+      <h1>Contact</h1>
+      <p class="lead">LinkedIn is the best way to reach me for a full CV or to discuss a research collaboration.</p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/ivystreeter/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/IvyStreeter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://scholar.google.com/citations?authuser=1&amp;user=3g7bAa4AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://ivystreeter.github.io/" target="_blank" rel="noopener noreferrer">Digital Garden</a>
+        <a href="https://bsky.app/profile/ivystreeter.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
+        <a href="https://x.com/Ivy_Streeter" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+      <section>
+        <h2>Draft an inquiry</h2>
+        <p>Copy the draft and paste it into LinkedIn. Nothing is sent from this page.</p>
+        <div class="composer">
+          <div class="fields">
+            <label>Topic
+              <select id="topic">
+                <option value="cv">Full CV request</option>
+                <option value="research">Research collaboration</option>
+                <option value="publication">Publication question</option>
+                <option value="general">General inquiry</option>
+              </select>
+            </label>
+            <label>Name <span class="subtle">(optional)</span><input id="name" autocomplete="name"></label>
+            <label>Organization <span class="subtle">(optional)</span><input id="organization" autocomplete="organization"></label>
+            <label>Note <span class="subtle">(optional)</span><textarea id="note" rows="4"></textarea></label>
+          </div>
+          <div class="preview">
+            <h3>Message preview</h3>
+            <p id="message"></p>
+            <div class="actions">
+              <button type="button" class="primary" id="copy">Copy message</button>
+              <a class="action" href="https://www.linkedin.com/in/ivystreeter/" target="_blank" rel="noopener noreferrer">Open LinkedIn <svg aria-hidden="true"><use href="#external"/></svg></a>
+            </div>
+            <p class="subtle" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script>
+    const $ = selector => document.querySelector(selector);
+    const root = document.documentElement;
+    const theme = $('#theme');
+    function labelTheme() {
+      const light = root.dataset.theme === 'light';
+      theme.querySelector('span').textContent = light ? 'Dark mode' : 'Light mode';
+      theme.querySelector('use').setAttribute('href', light ? '#moon' : '#sun');
+      $('meta[name="theme-color"]').content = light ? '#F7FAF8' : '#111312';
+    }
+    labelTheme();
+    theme.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      labelTheme();
+      try { localStorage.setItem('ivy-theme', root.dataset.theme); } catch { /* Session only. */ }
+    });
+
+    const portrait = $('.hero img');
+    const revealPortrait = () => portrait.classList.add('loaded');
+    if (portrait.complete) revealPortrait();
+    else portrait.addEventListener('load', revealPortrait, { once: true });
+
+    const menu = $('#menu-v2');
+    const trigger = $('#trigger');
+    const routes = $('#routes');
+    const mobile = matchMedia('(max-width: 720px)');
+    [...routes.children].forEach((item, index, all) => item.style.setProperty('--i', all.length - 1 - index));
+    new ResizeObserver(() => menu.style.setProperty('--routes-height', routes.scrollHeight + 'px')).observe(routes);
+    function toggleMenu(open) {
+      menu.classList.remove('away');
+      menu.classList.toggle('open', open);
+      trigger.textContent = open ? 'Close' : 'Menu';
+      trigger.setAttribute('aria-expanded', String(open));
+      routes.inert = !open;
+      if (open) routes.scrollTop = 0;
+    }
+    trigger.addEventListener('click', event => {
+      toggleMenu(routes.inert);
+      if (!routes.inert && event.detail === 0) routes.querySelector('a').focus({ preventScroll: true });
+    });
+    function dismissOutside(event) {
+      if (!routes.inert && !menu.contains(event.target)) toggleMenu(false);
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !routes.inert) {
+        toggleMenu(false);
+        trigger.focus({ preventScroll: true });
+      }
+    });
+    /* Phones: hide on the way down, return after 56px of deliberate upward scroll. */
+    let previousY = 0;
+    let climbed = 0;
+    window.addEventListener('scroll', () => {
+      const y = Math.max(0, window.scrollY);
+      climbed = y < previousY ? climbed + previousY - y : 0;
+      if (!mobile.matches || !routes.inert || y <= 80 || climbed >= 56) menu.classList.remove('away');
+      else if (y > previousY) menu.classList.add('away');
+      previousY = y;
+    }, { passive: true });
+
+    const views = [...document.querySelectorAll('main > section')];
+    const homeTitle = document.title;
+    function showView(focusHeading = true) {
+      toggleMenu(false);
+      const current = views.find(view => '#' + view.id === location.hash) || views[0];
+      for (const view of views) view.hidden = view !== current;
+      const active = current.classList.contains('reader') ? '#projects' : '#' + current.id;
+      for (const link of routes.querySelectorAll('a')) {
+        if (link.hash === active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      const heading = current.querySelector('h1');
+      document.title = current === views[0] ? homeTitle : heading.textContent + ' · Ivy S.L. Streeter';
+      if (focusHeading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      window.scrollTo(0, 0);
+    }
+    $('.skip').addEventListener('click', event => {
+      event.preventDefault();
+      $('#content').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+    routes.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      toggleMenu(false);
+      if (link.target) trigger.focus({ preventScroll: true });
+      if (link.hash && link.hash === location.hash) {
+        event.preventDefault();
+        showView();
+      }
+    });
+    window.addEventListener('hashchange', () => showView());
+    showView(false);
+
+    document.querySelectorAll('.selection button').forEach(button => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.addEventListener('click', () => {
+        panel.inert = !panel.inert;
+        button.setAttribute('aria-expanded', String(!panel.inert));
+      });
+    });
+
+    const filters = document.querySelectorAll('.filters button');
+    const skills = $('#skills');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    filters.forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+      let count = 0;
+      for (const skill of skills.children) {
+        skill.hidden = button.dataset.domain !== 'all' && button.dataset.domain !== skill.dataset.domain;
+        if (!skill.hidden) count++;
+      }
+      $('#filter-status').textContent = count + ' capabilities shown.';
+      if (!reduced.matches) skills.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 200 });
+    }));
+
+    const topic = $('#topic');
+    const message = $('#message');
+    const copy = $('#copy');
+    const status = $('#copy-status');
+    const requests = {
+      cv: 'Could you share a copy of your full CV with me?',
+      research: 'Would you be open to discussing a research collaboration?',
+      publication: 'I have a question about one of your papers.',
+      general: 'I’d like to get in touch about your work.'
+    };
+    let resetCopy;
+    function updateDraft() {
+      const name = $('#name').value.trim();
+      const organization = $('#organization').value.trim();
+      const note = $('#note').value.trim();
+      const signature = ['Thank you' + (name || organization ? ',' : '.'), name, organization].filter(Boolean).join('\n');
+      message.textContent = ['Hi Ivy,', requests[topic.value], note, signature].filter(Boolean).join('\n\n');
+      clearTimeout(resetCopy);
+      if (!copy.hasAttribute('aria-busy')) copy.textContent = 'Copy message';
+      status.textContent = '';
+    }
+    $('.fields').addEventListener('input', updateDraft);
+    $('#cv').addEventListener('click', () => {
+      topic.value = 'cv';
+      updateDraft();
+    });
+    updateDraft();
+
+    function selectDraft() {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(message);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    copy.addEventListener('click', async () => {
+      const draft = message.textContent;
+      if (copy.hasAttribute('aria-busy')) return;
+      copy.setAttribute('aria-busy', 'true');
+      status.textContent = '';
+      const busy = setTimeout(() => { copy.textContent = 'Copying…'; }, 160);
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(draft);
+        copied = true;
+      } catch {
+        if (draft === message.textContent) {
+          selectDraft();
+          try { copied = document.execCommand('copy'); } catch { /* Manual copy below. */ }
+          if (copied) window.getSelection().removeAllRanges();
+        }
+      }
+      clearTimeout(busy);
+      copy.removeAttribute('aria-busy');
+      copy.textContent = 'Copy message';
+      if (draft !== message.textContent) return;
+      if (copied) {
+        copy.textContent = 'Copied';
+        status.textContent = 'Message copied. Paste it into LinkedIn.';
+        resetCopy = setTimeout(() => {
+          copy.textContent = 'Copy message';
+          status.textContent = '';
+        }, 3200);
+      } else {
+        status.textContent = 'Copy the selected message using your device’s Copy command.';
+      }
+    });
+  </script>
+</body>
+</html>
