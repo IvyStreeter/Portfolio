@@ -36,8 +36,8 @@
       --radius: 16px; --radius-menu: 24px;
       --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      --text-xs: 17px/24px; --text-sm: 19px/32px; --text-base: 21px/32px;
-      --text-lg: 23px/32px; --text-xl: 25px/32px; --text-2xl: 33px/40px; --text-3xl: 41px/48px;
+      --text-xs: 14px/24px; --text-sm: 16px/24px; --text-base: 18px/28px;
+      --text-lg: 20px/28px; --text-xl: 22px/32px; --text-2xl: 28px/36px; --text-3xl: 35px/44px;
       color-scheme: dark;
       --bg: #111312; --surface: #171A18; --ink: #F2F5F3; --body: #C8D0CC;
       --muted: #8B9690; --accent: #7AA88F; --accent-hover: #93BEA6;
@@ -45,7 +45,7 @@
       --control: color-mix(in srgb, var(--muted) 72%, var(--bg));
       --menu-bg: rgba(23, 26, 24, .88); --menu-border: rgba(200, 208, 204, .14);
       --menu-shadow: 0 8px 32px rgba(0, 0, 0, .4);
-      --menu-width: 240px; --menu-gap: var(--s-4); --trigger-h: var(--s-7);
+      --menu-width: 208px; --menu-gap: var(--s-4); --trigger-h: var(--s-6);
       --spring-open: cubic-bezier(.2, .8, .2, 1); --spring-close: cubic-bezier(.2, .8, .2, 1);
       --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238B9690' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
     }
@@ -89,7 +89,7 @@
     .sr { position: absolute; clip-path: inset(50%); width: 0; height: 0; overflow: hidden; white-space: nowrap; }
     .skip { position: fixed; top: var(--s-2); left: var(--s-2); padding-inline: var(--s-2); background: var(--surface); z-index: 3; transform: translateY(-200%); opacity: 0; }
     .skip:focus { transform: none; opacity: 1; }
-    main { max-width: 896px; margin-inline: auto; padding: 112px var(--s-4) var(--s-12); }
+    main { max-width: 896px; margin-inline: auto; padding: 104px var(--s-4) var(--s-12); }
     main > section { animation: reveal 240ms ease-out; }
     main > section > section, blockquote { margin-top: var(--s-8); }
     .links, .filters, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s-3); }
@@ -194,9 +194,9 @@
 
     /* Menu. One capsule grows from its upper-left corner. The routes stay still while the edge uncovers them. */
     #menu-v2 {
-      --row: var(--s-6);
+      --row: var(--s-5);
       position: fixed; z-index: 2; left: calc(var(--menu-gap) + env(safe-area-inset-left)); top: calc(var(--menu-gap) + env(safe-area-inset-top));
-      width: 144px; height: var(--trigger-h); overflow: hidden; contain: layout paint;
+      width: 120px; height: var(--trigger-h); overflow: hidden; contain: layout paint;
       border-radius: var(--radius-menu); background: var(--menu-bg); box-shadow: var(--menu-shadow);
       -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
       font: 400 var(--text-base) var(--sans); -webkit-tap-highlight-color: transparent;
@@ -224,12 +224,13 @@
     .open #routes > * { opacity: 1; transition: opacity 200ms calc(var(--i) * 24ms), color 160ms; }
     #routes a[aria-current], #routes :is(a, button):is(:hover, :focus-visible) { color: var(--ink); }
     #trigger { position: absolute; left: 0; top: 0; height: var(--trigger-h); gap: var(--s-2); font-weight: 500; color: var(--ink); }
-    #trigger svg { width: 20px; height: 20px; color: var(--accent); transition: color 160ms; }
+    #trigger svg { width: var(--s-2); height: var(--s-2); color: var(--accent); transition: color 160ms; }
     .open #trigger { color: var(--muted); }
     .open #trigger svg { color: var(--muted); }
     #trigger:is(:hover, :focus-visible) { color: var(--ink); }
     #trigger:is(:hover, :focus-visible) svg { color: var(--accent-hover); }
     @media (pointer: coarse) {
+      #menu-v2 { --row: var(--s-6); }
       #routes hr { height: var(--s-1); }
     }
     @keyframes reveal { from { opacity: .4; transform: translateY(var(--s-1)); } }
@@ -240,7 +241,7 @@
       .hero { grid-template-columns: 144px 1fr; gap: var(--s-4); }
     }
     @media (max-width: 720px) {
-      main { padding: calc(104px + env(safe-area-inset-top)) var(--s-3) calc(var(--s-8) + env(safe-area-inset-bottom)); }
+      main { padding: calc(var(--s-12) + env(safe-area-inset-top)) var(--s-3) calc(var(--s-8) + env(safe-area-inset-bottom)); }
       main > section > section, blockquote { margin-top: var(--s-6); }
       h1 { font: 600 var(--text-2xl) var(--sans); }
       h2 { margin-bottom: var(--s-2); }
