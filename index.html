@@ -45,7 +45,7 @@
       --control: color-mix(in srgb, var(--muted) 72%, var(--bg));
       --menu-bg: rgba(23, 26, 24, .88); --menu-border: rgba(200, 208, 204, .14);
       --menu-shadow: 0 8px 32px rgba(0, 0, 0, .4);
-      --menu-width: 232px; --menu-gap: var(--s-4);
+      --menu-width: 240px; --menu-gap: var(--s-4); --trigger-h: var(--s-7);
       --spring-open: cubic-bezier(.2, .8, .2, 1); --spring-close: cubic-bezier(.2, .8, .2, 1);
       --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238B9690' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
     }
@@ -89,7 +89,7 @@
     .sr { position: absolute; clip-path: inset(50%); width: 0; height: 0; overflow: hidden; white-space: nowrap; }
     .skip { position: fixed; top: var(--s-2); left: var(--s-2); padding-inline: var(--s-2); background: var(--surface); z-index: 3; transform: translateY(-200%); opacity: 0; }
     .skip:focus { transform: none; opacity: 1; }
-    main { max-width: 896px; margin-inline: auto; padding: var(--s-12) var(--s-4) calc(128px + env(safe-area-inset-bottom)); }
+    main { max-width: 896px; margin-inline: auto; padding: 112px var(--s-4) var(--s-12); }
     main > section { animation: reveal 240ms ease-out; }
     main > section > section, blockquote { margin-top: var(--s-8); }
     .links, .filters, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s-3); }
@@ -192,25 +192,26 @@
     .primary[aria-busy="true"] { cursor: progress; }
     #copy-status:not(:empty) { margin-top: var(--s-2); }
 
-    /* Menu. One capsule grows from its lower-left corner. The routes stay still while the edge uncovers them. */
+    /* Menu. One capsule grows from its upper-left corner. The routes stay still while the edge uncovers them. */
     #menu-v2 {
-      --row: var(--s-5);
-      position: fixed; z-index: 2; left: calc(var(--menu-gap) + env(safe-area-inset-left)); bottom: calc(var(--menu-gap) + env(safe-area-inset-bottom));
-      width: 104px; height: var(--s-6); overflow: hidden; contain: layout paint;
+      --row: var(--s-6);
+      position: fixed; z-index: 2; left: calc(var(--menu-gap) + env(safe-area-inset-left)); top: calc(var(--menu-gap) + env(safe-area-inset-top));
+      width: 144px; height: var(--trigger-h); overflow: hidden; contain: layout paint;
       border-radius: var(--radius-menu); background: var(--menu-bg); box-shadow: var(--menu-shadow);
       -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
       font: 400 var(--text-base) var(--sans); -webkit-tap-highlight-color: transparent;
       transition: width 400ms var(--spring-close), height 400ms var(--spring-close), transform 240ms ease, opacity 240ms ease;
     }
-    #menu-v2::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--menu-border); border-radius: inherit; pointer-events: none; }
+    #menu-v2::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--control); border-radius: inherit; pointer-events: none; transition: border-color 200ms ease; }
+    #menu-v2.open::after { border-color: var(--menu-border); }
     #menu-v2.open {
-      width: var(--menu-width); height: calc(var(--routes-height, 392px) + var(--s-6)); max-height: calc(100dvh - 2 * var(--menu-gap) - env(safe-area-inset-bottom));
+      width: var(--menu-width); height: calc(var(--routes-height, 448px) + var(--trigger-h)); max-height: calc(100dvh - 2 * var(--menu-gap) - env(safe-area-inset-top));
       transition: width 480ms var(--spring-open), height 480ms var(--spring-open), transform 240ms ease, opacity 240ms ease;
     }
     #menu-v2 :focus-visible { outline-offset: -4px; border-radius: var(--radius); }
     #routes {
-      position: absolute; left: 0; bottom: var(--s-6); width: var(--menu-width); padding-top: var(--s-1);
-      max-height: calc(100dvh - 2 * var(--menu-gap) - var(--s-6) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+      position: absolute; left: 0; top: var(--trigger-h); width: var(--menu-width); padding-bottom: var(--s-1);
+      max-height: calc(100dvh - 2 * var(--menu-gap) - var(--trigger-h) - env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
     }
     #routes a, #routes button, #trigger {
       display: flex; align-items: center; justify-content: space-between; width: 100%; height: var(--row); min-height: 0;
@@ -218,15 +219,17 @@
     }
     #routes hr { height: var(--s-2); border: 0; margin-inline: var(--s-3); display: grid; align-items: center; }
     #routes hr::after { content: ""; border-top: 1px solid var(--menu-border); }
-    /* --i counts up from the trigger: the nearest route appears first and leaves last. */
+    /* --i counts down from the trigger: the nearest route appears first and leaves last. */
     #routes > * { opacity: 0; transition: opacity 120ms calc((11 - var(--i)) * 8ms), color 160ms; }
     .open #routes > * { opacity: 1; transition: opacity 200ms calc(var(--i) * 24ms), color 160ms; }
     #routes a[aria-current], #routes :is(a, button):is(:hover, :focus-visible) { color: var(--ink); }
-    #trigger { position: absolute; left: 0; bottom: 0; height: var(--s-6); color: var(--ink); }
+    #trigger { position: absolute; left: 0; top: 0; height: var(--trigger-h); gap: var(--s-2); font-weight: 500; color: var(--ink); }
+    #trigger svg { width: 20px; height: 20px; color: var(--accent); transition: color 160ms; }
     .open #trigger { color: var(--muted); }
+    .open #trigger svg { color: var(--muted); }
     #trigger:is(:hover, :focus-visible) { color: var(--ink); }
+    #trigger:is(:hover, :focus-visible) svg { color: var(--accent-hover); }
     @media (pointer: coarse) {
-      #menu-v2 { --row: var(--s-6); }
       #routes hr { height: var(--s-1); }
     }
     @keyframes reveal { from { opacity: .4; transform: translateY(var(--s-1)); } }
@@ -237,7 +240,7 @@
       .hero { grid-template-columns: 144px 1fr; gap: var(--s-4); }
     }
     @media (max-width: 720px) {
-      main { padding: var(--s-6) var(--s-3) calc(120px + env(safe-area-inset-bottom)); }
+      main { padding: calc(104px + env(safe-area-inset-top)) var(--s-3) calc(var(--s-8) + env(safe-area-inset-bottom)); }
       main > section > section, blockquote { margin-top: var(--s-6); }
       h1 { font: 600 var(--text-2xl) var(--sans); }
       h2 { margin-bottom: var(--s-2); }
@@ -260,7 +263,7 @@
       .filters button { min-width: var(--s-6); }
       .preview { padding: var(--s-2); }
       #menu-v2 { --menu-gap: var(--s-3); }
-      #menu-v2.away:not(.open, :has(:focus-visible)) { opacity: 0; transform: translateY(var(--s-2)); pointer-events: none; }
+      #menu-v2.away:not(.open, :has(:focus-visible)) { opacity: 0; transform: translateY(calc(-1 * var(--s-2))); pointer-events: none; }
     }
     @media (max-width: 520px) {
       .hero .links { column-gap: var(--s-3); justify-content: flex-start; }
@@ -284,7 +287,9 @@
     <symbol id="moon" viewBox="0 0 16 16"><path d="M14 10A6.5 6.5 0 0 1 6 2a6.3 6.3 0 1 0 8 8Z"/></symbol>
   </svg>
   <nav id="menu-v2" aria-label="Primary">
+    <button id="trigger" type="button" aria-expanded="false" aria-controls="routes"><span>Menu</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 5h12M2 11h12"/></svg></button>
     <div id="routes" inert>
+      <hr>
       <a href="#home" aria-current="page">Home</a>
       <hr>
       <a href="#work">Work</a>
@@ -296,9 +301,7 @@
       <a href="#contact">Contact</a>
       <hr>
       <button id="theme" type="button"><span>Light mode</span><svg aria-hidden="true"><use href="#sun"/></svg></button>
-      <hr>
     </div>
-    <button id="trigger" type="button" aria-expanded="false" aria-controls="routes">Menu</button>
   </nav>
   <main id="content" tabindex="-1">
     <section id="home">
@@ -566,12 +569,13 @@
     const trigger = $('#trigger');
     const routes = $('#routes');
     const mobile = matchMedia('(max-width: 720px)');
-    [...routes.children].forEach((item, index, all) => item.style.setProperty('--i', all.length - 1 - index));
+    [...routes.children].forEach((item, index) => item.style.setProperty('--i', index));
     new ResizeObserver(() => menu.style.setProperty('--routes-height', routes.scrollHeight + 'px')).observe(routes);
     function toggleMenu(open) {
       menu.classList.remove('away');
       menu.classList.toggle('open', open);
-      trigger.textContent = open ? 'Close' : 'Menu';
+      trigger.querySelector('span').textContent = open ? 'Close' : 'Menu';
+      trigger.querySelector('path').setAttribute('d', open ? 'M4 4l8 8M12 4l-8 8' : 'M2 5h12M2 11h12');
       trigger.setAttribute('aria-expanded', String(open));
       routes.inert = !open;
       if (open) routes.scrollTop = 0;
